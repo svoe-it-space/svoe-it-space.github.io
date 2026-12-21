@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://svoeit.space/sitemap.xml
+Sitemap: https://svoeit.space/course-personal-website/sitemap.xml
