@@ -1,8 +1,84 @@
-body { margin: 0; font: 1.125rem/1.6 system-ui, sans-serif; color: #141413; background: #faf9f5; }
-main { width: min(100% - 2rem, 40rem); margin: 5rem auto; }
-h1 { font: 600 3rem/1.1 Georgia, serif; color: #b4573a; margin: 0 0 1rem; }
-h2 { margin: 3rem 0 1rem; }
-.course { display: block; padding: 1.25rem 1.5rem; border: 1px solid #ddd9cf; border-radius: 12px; color: inherit; text-decoration: none; }
-.course strong { display: block; font-size: 1.25rem; }
-.course:hover { border-color: #b4573a; }
-.course:focus-visible { outline: 2px solid #b4573a; outline-offset: 3px; }
+/* Кольори та шрифти ті самі, що на сайті курсу. */
+:root {
+  --paper: #fffaf2;
+  --ink: #302824;
+  --soft: #6c584b;
+  --card: #fff1df;
+  --line: #e9d8c6;
+  --fox: #b93b10;
+  --fox-dark: #9e310d;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 1.125rem/1.6 Manrope, system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+h1, h2 { font-family: Literata, Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0 0 1rem; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 5.5vw, 3.75rem); }
+h2 { font-size: clamp(1.625rem, 3.5vw, 2.25rem); }
+p { margin: 0 0 1rem; max-width: 60ch; }
+a { color: inherit; text-decoration-color: var(--fox); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+section.wrap { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+:focus-visible { outline: 3px solid var(--fox); outline-offset: 3px; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; padding: .5rem 1rem; background: #fff; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; font: 600 1.5rem/1 Literata, Georgia, serif; text-decoration: none; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.5rem; border: 2px solid var(--fox); border-radius: .625rem; background: var(--fox); color: #fff; font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--fox-dark); border-color: var(--fox-dark); }
+.button.outline { background: transparent; color: var(--ink); }
+.button.outline:hover { background: var(--card); }
+.button.small { min-height: 2.75rem; padding-inline: 1.125rem; font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem 1rem; }
+
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.hero.wrap { padding-top: 1.5rem; }
+.hero img { border-radius: 1.5rem; }
+.lead { font-size: 1.25rem; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(1.5rem, 5vw, 4rem); }
+.split p:last-child { margin-bottom: 0; }
+
+.ticks { list-style: none; margin: 0; padding: 0; }
+.ticks li { padding: .75rem 0 .75rem 2.25rem; border-bottom: 1px solid var(--line); position: relative; }
+.ticks li:first-child { padding-top: .25rem; }
+.ticks li:first-child::before { top: .25rem; }
+.ticks li::before { content: "✓" / ""; position: absolute; left: .25rem; color: var(--fox); font-weight: 700; }
+.arrow { font-weight: 700; }
+
+.band { background: var(--card); border-block: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 4rem); }
+
+.need { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; margin: 1.5rem 0 0; }
+.need div { border-top: 3px solid var(--fox); padding-top: .75rem; }
+.need dt { font-weight: 700; }
+.need dd { margin: .25rem 0 0; color: var(--soft); }
+#team + .team { margin-top: 1.5rem; }
+section.wrap:has(.need) { padding-bottom: 0; }
+
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: 2rem; }
+.team figure { margin: 0; }
+.team img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1rem; background: var(--card); }
+.team figcaption { margin-top: .75rem; color: var(--soft); }
+.team strong { display: block; color: var(--ink); }
+
+.signup { background: var(--fox-dark); color: #fff; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.signup a:not(.button) { text-decoration-color: currentColor; }
+.signup p:last-child { margin-bottom: 0; }
+.button.light { background: #fff; border-color: #fff; color: var(--fox-dark); }
+.button.light:hover { background: var(--card); border-color: var(--card); }
+.signup :focus-visible { outline-color: #fff; }
+footer { padding-block: 1.5rem; color: var(--soft); font-size: 1rem; }
+footer p { margin: 0; }
+
+/* Сторінка 404 */
+main.message { width: min(100% - 2.5rem, 40rem); margin: 5rem auto; }
+
+@media (max-width: 760px) {
+  body { font-size: 1.0625rem; }
+  .hero, .split, .need { grid-template-columns: 1fr; }
+  .lead { font-size: 1.125rem; }
+  .team { gap: 1rem; }
+  .actions .button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
