@@ -23,6 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&amp;family=Manrope:wght@400;500;700&amp;display=swap">
   <link rel="stylesheet" href="/style.css">
+  <script src="/signup.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#main">До змісту</a>
@@ -95,11 +96,31 @@
     </section>
 
     <section class="signup" id="signup" aria-labelledby="signup-title">
-      <div class="wrap">
-        <h2 id="signup-title">Записатися</h2>
-        <p>Напишіть нам, як вас звати, для чого вам сайт і який у вас компʼютер. У відповідь розкажемо про дати та умови.</p>
-        <p class="actions"><a class="button light" href="mailto:ceo@webart.work?subject=%D0%97%D0%B0%D0%BF%D0%B8%D1%81%20%D0%BD%D0%B0%20%D0%BA%D1%83%D1%80%D1%81%20%C2%AB%D0%92%D0%BB%D0%B0%D1%81%D0%BD%D0%B8%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%C2%BB&amp;body=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BA%D1%83%D1%80%D1%81.%0A%0A%D0%9C%D0%B5%D0%BD%D0%B5%20%D0%B7%D0%B2%D0%B0%D1%82%D0%B8%3A%20%0A%D0%94%D0%BB%D1%8F%20%D1%87%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%B5%D0%BD%D1%96%20%D1%81%D0%B0%D0%B9%D1%82%3A%20%0A%D0%9A%D0%BE%D0%BC%D0%BF%CA%BC%D1%8E%D1%82%D0%B5%D1%80%20%28Windows%20%D0%B0%D0%B1%D0%BE%20Mac%29%3A%20%0A">Написати листа</a></p>
-        <p>Кнопка не відкриває пошту? Напишіть самі на <a href="mailto:ceo@webart.work">ceo@webart.work</a>.</p>
+      <div class="wrap split">
+        <div>
+          <h2 id="signup-title">Записатися</h2>
+          <p>Залиште заявку, і ми розкажемо про дати та умови. Її отримає наша команда в Telegram.</p>
+          <p>Маєте запитання? Напишіть на <a href="mailto:ceo@webart.work">ceo@webart.work</a>.</p>
+        </div>
+        <form id="signup-form" method="post">
+          <label for="signup-name">Як вас звати</label>
+          <input id="signup-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          <label for="signup-contact">Телефон, Telegram або пошта</label>
+          <input id="signup-contact" name="contact" type="text" maxlength="150" required>
+          <label for="signup-computer">Який у вас компʼютер</label>
+          <select id="signup-computer" name="computer" required>
+            <option value="">Виберіть</option>
+            <option>Windows</option>
+            <option>Mac</option>
+            <option>Інший або не знаю</option>
+            <option>Немає компʼютера</option>
+          </select>
+          <label for="signup-goal">Для чого вам сайт</label>
+          <textarea id="signup-goal" name="goal" rows="4" maxlength="1500" required></textarea>
+          <button class="button light" type="submit">Надіслати заявку</button>
+          <p id="signup-status" role="status"></p>
+          <noscript><p>Форма працює лише з увімкненим JavaScript. Напишіть нам на пошту.</p></noscript>
+        </form>
       </div>
     </section>
   </main>

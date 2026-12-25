@@ -68,6 +68,12 @@ section.wrap:has(.need) { padding-bottom: 0; }
 .button.light { background: #fff; border-color: #fff; color: var(--fox-dark); }
 .button.light:hover { background: var(--card); border-color: var(--card); }
 .signup :focus-visible { outline-color: #fff; }
+.signup label { display: block; margin-bottom: .375rem; font-weight: 700; }
+.signup input, .signup select, .signup textarea { display: block; width: 100%; min-height: 3rem; margin-bottom: 1.125rem; padding: .625rem .875rem; border: 2px solid #fff; border-radius: .625rem; background: #fff; color: var(--ink); font: inherit; }
+.signup textarea { resize: vertical; }
+.signup .button { width: 100%; font: inherit; font-weight: 700; cursor: pointer; }
+.signup .button[aria-disabled] { opacity: .75; cursor: progress; }
+#signup-status { min-height: 1.6em; margin-top: .75rem; font-weight: 700; }
 footer { padding-block: 1.5rem; color: var(--soft); font-size: 1rem; }
 footer p { margin: 0; }
 
